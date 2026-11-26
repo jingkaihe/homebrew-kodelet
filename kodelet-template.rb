@@ -12,6 +12,11 @@ class Kodelet < Formula
         url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-extension-mcp-darwin-arm64"
         sha256 "{{SHA256_MCP_DARWIN_ARM64}}"
       end
+
+      resource "kodelet-clipboard" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-clipboard-darwin-arm64"
+        sha256 "{{SHA256_CLIPBOARD_DARWIN_ARM64}}"
+      end
     else
       url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-darwin-amd64"
       sha256 "{{SHA256_DARWIN_AMD64}}"
@@ -19,6 +24,11 @@ class Kodelet < Formula
       resource "kodelet-extension-mcp" do
         url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-extension-mcp-darwin-amd64"
         sha256 "{{SHA256_MCP_DARWIN_AMD64}}"
+      end
+
+      resource "kodelet-clipboard" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-clipboard-darwin-amd64"
+        sha256 "{{SHA256_CLIPBOARD_DARWIN_AMD64}}"
       end
     end
   end
@@ -32,6 +42,11 @@ class Kodelet < Formula
         url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-extension-mcp-linux-arm64"
         sha256 "{{SHA256_MCP_LINUX_ARM64}}"
       end
+
+      resource "kodelet-clipboard" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-clipboard-linux-arm64"
+        sha256 "{{SHA256_CLIPBOARD_LINUX_ARM64}}"
+      end
     else
       url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-linux-amd64"
       sha256 "{{SHA256_LINUX_AMD64}}"
@@ -39,6 +54,11 @@ class Kodelet < Formula
       resource "kodelet-extension-mcp" do
         url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-extension-mcp-linux-amd64"
         sha256 "{{SHA256_MCP_LINUX_AMD64}}"
+      end
+
+      resource "kodelet-clipboard" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-clipboard-linux-amd64"
+        sha256 "{{SHA256_CLIPBOARD_LINUX_AMD64}}"
       end
     end
   end
@@ -49,10 +69,15 @@ class Kodelet < Formula
       bin.install Dir["kodelet-extension-mcp-*"].first => "kodelet-extension-mcp"
     end
     chmod 0755, bin/"kodelet-extension-mcp"
+    resource("kodelet-clipboard").stage do
+      bin.install Dir["kodelet-clipboard-*"].first => "kodelet-clipboard"
+    end
+    chmod 0755, bin/"kodelet-clipboard"
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/kodelet version")
     assert_match "kodelet-extension-mcp #{version}", shell_output("#{bin}/kodelet-extension-mcp --version")
+    assert_match "kodelet-clipboard #{version}", shell_output("#{bin}/kodelet-clipboard --version")
   end
 end

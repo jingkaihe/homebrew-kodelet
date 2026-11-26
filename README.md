@@ -24,6 +24,12 @@ The formula includes the native `kodelet-extension-mcp` helper for MCP server in
 kodelet extension inspect mcp
 ```
 
+It also includes the `kodelet-clipboard` helper, which lets `kodelet chat` paste clipboard images, and on macOS files copied in Finder, with `Ctrl+V` when using a local runner. Normal terminal text paste does not need it. Verify the helper with:
+
+```bash
+kodelet-clipboard --version
+```
+
 For TUI dictation and live voice, install the optional audio helper:
 
 ```bash
