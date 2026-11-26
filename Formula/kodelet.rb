@@ -1,44 +1,44 @@
 class Kodelet < Formula
   desc "Lightweight agentic SWE Agent for software engineering and production operations"
   homepage "https://github.com/jingkaihe/kodelet"
-  version "0.8.33-beta"
+  version "0.8.36-beta"
   
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.33-beta/kodelet-darwin-arm64"
-      sha256 "14daa03701a5d807d196b89d5f0bfa728608ccdcc6be64d98231db8fb63ef779"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.36-beta/kodelet-darwin-arm64"
+      sha256 "edb759eeb3a9dff3f9f6eda17122f13a0c0a498e980fb9d6747da7b6a7adf49f"
 
       resource "kodelet-extension-mcp" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.33-beta/kodelet-extension-mcp-darwin-arm64"
-        sha256 "77fc656add34a065d1d22d17b893f64f53243526d0bae32e2e0b04d5aad7899e"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.36-beta/kodelet-extension-mcp-darwin-arm64"
+        sha256 "956bff949095065b5895628728e32f2f7445b0a5c9ed6056e6f76fde35f79452"
       end
     else
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.33-beta/kodelet-darwin-amd64"
-      sha256 "7bc6e617359fd11d156be6aaea6a18f47041aea93e84a04f0f88c4dddbc980c0"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.36-beta/kodelet-darwin-amd64"
+      sha256 "c71111212cd54cd737f7eae15c2836f8313618fad2bd02d647bceb86051fa020"
 
       resource "kodelet-extension-mcp" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.33-beta/kodelet-extension-mcp-darwin-amd64"
-        sha256 "6cb4c342303a189010cb5f5ffcb5dab81e19c35df5fdeefdfe0eaaee0eef5ffd"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.36-beta/kodelet-extension-mcp-darwin-amd64"
+        sha256 "ecb0521bef494c59826f533fc04c070c046ad3c2ffbcdb40caf7026c07b16f10"
       end
     end
   end
   
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.33-beta/kodelet-linux-arm64"
-      sha256 "e83c025dd202080cf01ff581f74a781656b6f89e710dd82ff443fd8b8e430008"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.36-beta/kodelet-linux-arm64"
+      sha256 "470f2923d31d82aad81b066794fb0e9f4bdba7ebac4a8c403449e525a358ac7c"
 
       resource "kodelet-extension-mcp" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.33-beta/kodelet-extension-mcp-linux-arm64"
-        sha256 "b2c74be8aa068048902830edc25d31032e55297701e1f9b4273f04332eabacc4"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.36-beta/kodelet-extension-mcp-linux-arm64"
+        sha256 "0977dc05aba560b365e3a7f948b59d3c3086bf8557657488060a46cac925d4b7"
       end
     else
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.33-beta/kodelet-linux-amd64"
-      sha256 "bdfdf939ce855d269c9ab2eb9814118860379440ad6e7918f3ac84ce340ae885"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.36-beta/kodelet-linux-amd64"
+      sha256 "d889119817f06ddd45aaed5c221becef2bd337326ef071a3b1cd4c68c1d10d9e"
 
       resource "kodelet-extension-mcp" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.33-beta/kodelet-extension-mcp-linux-amd64"
-        sha256 "fbc561f7d15b6dbfe73fb80a04ccb95cbbdbc51d596a54788a139d1969c1f128"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.36-beta/kodelet-extension-mcp-linux-amd64"
+        sha256 "58421d9a5295342be095d050387dcc065bc494d6a2ff976fd04c66de4acdaaeb"
       end
     end
   end
