@@ -24,6 +24,12 @@ The formula includes the native `kodelet-extension-mcp` helper for MCP server in
 kodelet extension inspect mcp
 ```
 
+It also includes the `kodelet-extension-schedule` extension, which lets agents run instructions on recurring schedules; each run starts a new conversation. Kodelet discovers it on PATH, but schedules only start while `kodelet-extension-schedule daemon` is running, so keep the daemon running with launchd or systemd as described in the [schedule extension guide](https://github.com/jingkaihe/kodelet/blob/main/extensions/schedule/README.md#keep-it-running), using the path that `command -v kodelet-extension-schedule` prints. Verify discovery with:
+
+```bash
+kodelet extension inspect schedule
+```
+
 It also includes the `kodelet-clipboard` helper, which lets `kodelet chat` paste clipboard images, and on macOS files copied in Finder, with `Ctrl+V` when using a local runner. Normal terminal text paste does not need it. Verify the helper with:
 
 ```bash

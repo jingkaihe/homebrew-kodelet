@@ -45,7 +45,7 @@ jobs:
           # Download binaries for all platforms
           echo "Downloading kodelet binaries for version v$VERSION..."
 
-          for binary in kodelet kodelet-audio kodelet-extension-mcp kodelet-clipboard; do
+          for binary in kodelet kodelet-audio kodelet-extension-mcp kodelet-extension-schedule kodelet-clipboard; do
             targets="darwin-amd64 darwin-arm64 linux-amd64 linux-arm64"
             if [ "$binary" = kodelet-audio ]; then
               targets="darwin-arm64 linux-amd64 linux-arm64"
@@ -76,6 +76,8 @@ jobs:
               if [ "$binary" = kodelet ]; then
                 checksum_var="KODELET_EXTENSION_MCP_${target}_SHA256"
                 formula=$(printf '%s\n' "$formula" | sed "s/{{SHA256_MCP_$target}}/${!checksum_var}/g")
+                checksum_var="KODELET_EXTENSION_SCHEDULE_${target}_SHA256"
+                formula=$(printf '%s\n' "$formula" | sed "s/{{SHA256_SCHEDULE_$target}}/${!checksum_var}/g")
                 checksum_var="KODELET_CLIPBOARD_${target}_SHA256"
                 formula=$(printf '%s\n' "$formula" | sed "s/{{SHA256_CLIPBOARD_$target}}/${!checksum_var}/g")
               fi
