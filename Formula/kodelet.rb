@@ -2,6 +2,7 @@ class Kodelet < Formula
   desc "Lightweight agentic SWE Agent for software engineering and production operations"
   homepage "https://github.com/jingkaihe/kodelet"
   version "0.8.41-beta"
+  revision 1
   
   on_macos do
     if Hardware::CPU.arm?
@@ -16,6 +17,11 @@ class Kodelet < Formula
       resource "kodelet-extension-schedule" do
         url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-schedule-darwin-arm64"
         sha256 "3dc42c5e2691fa955d02dfc83271e0678402cc8866d2e43a48f17da69225142d"
+      end
+
+      resource "kodelet-extension-memory" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-memory-darwin-arm64"
+        sha256 "d2a91f473353a5b0fea70aca38792e40dc53b738d6fadc88448c00b3f18a4364"
       end
 
       resource "kodelet-clipboard" do
@@ -34,6 +40,11 @@ class Kodelet < Formula
       resource "kodelet-extension-schedule" do
         url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-schedule-darwin-amd64"
         sha256 "82c74b7ffd26a0960fd3ed7472987bc6b591655fd831bcdb11e143c2d27a7f2a"
+      end
+
+      resource "kodelet-extension-memory" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-memory-darwin-amd64"
+        sha256 "83bf8a1ec74249c6bdd44267826a403ed095b1943940140b2980c1ce64df36d5"
       end
 
       resource "kodelet-clipboard" do
@@ -58,6 +69,11 @@ class Kodelet < Formula
         sha256 "eec6a7b13365c3bb8d1fc79a28c166e117066847b7e5140d95b48b1da3fb5871"
       end
 
+      resource "kodelet-extension-memory" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-memory-linux-arm64"
+        sha256 "16a984e9c4beff6db7ecb229247bbc99f8b8894a8131d8151e0a6453670e95da"
+      end
+
       resource "kodelet-clipboard" do
         url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-clipboard-linux-arm64"
         sha256 "cd0d4ceadcc2a5a53d9f404d52cd599819f9c8a9db3058662202d36f5b04be95"
@@ -76,6 +92,11 @@ class Kodelet < Formula
         sha256 "9a651b857259e276f12d76823f003e66711569ef25b1ec6bc16b8de19c360bc2"
       end
 
+      resource "kodelet-extension-memory" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-memory-linux-amd64"
+        sha256 "5d69e309104f473ffd3d5add60cef2d3b7b05d91542ec633fabd095d02c52aef"
+      end
+
       resource "kodelet-clipboard" do
         url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-clipboard-linux-amd64"
         sha256 "e173b2258479756a9ee7c966da7be9b97b4229d8d5cc896fafd2bc2bae07fb51"
@@ -85,6 +106,7 @@ class Kodelet < Formula
 
   def install
     bin.install Dir["kodelet*"].first => "kodelet"
+    chmod 0755, bin/"kodelet"
     resource("kodelet-extension-mcp").stage do
       bin.install Dir["kodelet-extension-mcp-*"].first => "kodelet-extension-mcp"
     end
@@ -93,6 +115,10 @@ class Kodelet < Formula
       bin.install Dir["kodelet-extension-schedule-*"].first => "kodelet-extension-schedule"
     end
     chmod 0755, bin/"kodelet-extension-schedule"
+    resource("kodelet-extension-memory").stage do
+      bin.install Dir["kodelet-extension-memory-*"].first => "kodelet-extension-memory"
+    end
+    chmod 0755, bin/"kodelet-extension-memory"
     resource("kodelet-clipboard").stage do
       bin.install Dir["kodelet-clipboard-*"].first => "kodelet-clipboard"
     end
@@ -103,6 +129,7 @@ class Kodelet < Formula
     assert_match version.to_s, shell_output("#{bin}/kodelet version")
     assert_match "kodelet-extension-mcp #{version}", shell_output("#{bin}/kodelet-extension-mcp --version")
     assert_match "kodelet-extension-schedule #{version}", shell_output("#{bin}/kodelet-extension-schedule --version")
+    assert_match "kodelet-extension-memory #{version}", shell_output("#{bin}/kodelet-extension-memory --version")
     assert_match "kodelet-clipboard #{version}", shell_output("#{bin}/kodelet-clipboard --version")
   end
 end

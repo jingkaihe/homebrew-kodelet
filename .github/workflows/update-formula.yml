@@ -45,7 +45,7 @@ jobs:
           # Download binaries for all platforms
           echo "Downloading kodelet binaries for version v$VERSION..."
 
-          for binary in kodelet kodelet-audio kodelet-extension-mcp kodelet-extension-schedule kodelet-clipboard; do
+          for binary in kodelet kodelet-audio kodelet-extension-mcp kodelet-extension-schedule kodelet-extension-memory kodelet-clipboard; do
             targets="darwin-amd64 darwin-arm64 linux-amd64 linux-arm64"
             if [ "$binary" = kodelet-audio ]; then
               targets="darwin-arm64 linux-amd64 linux-arm64"
@@ -70,6 +70,15 @@ jobs:
           for binary in kodelet kodelet-audio; do
             prefix=$(echo "$binary" | tr '[:lower:]-' '[:upper:]_')
             formula=$(sed "s/{{VERSION}}/$VERSION/g" "$binary-template.rb")
+
+            # Keep packaging revisions when regenerating the same upstream version.
+            if grep -Fxq "  version \"$VERSION\"" "Formula/$binary.rb"; then
+              revision=$(sed -nE '/^  revision [0-9]+$/p' "Formula/$binary.rb")
+              if [ -n "$revision" ]; then
+                formula=$(printf '%s\n' "$formula" | sed "/^  version /a\\$revision")
+              fi
+            fi
+
             for target in DARWIN_ARM64 DARWIN_AMD64 LINUX_ARM64 LINUX_AMD64; do
               checksum_var="${prefix}_${target}_SHA256"
               formula=$(printf '%s\n' "$formula" | sed "s/{{SHA256_$target}}/${!checksum_var}/g")
@@ -78,6 +87,8 @@ jobs:
                 formula=$(printf '%s\n' "$formula" | sed "s/{{SHA256_MCP_$target}}/${!checksum_var}/g")
                 checksum_var="KODELET_EXTENSION_SCHEDULE_${target}_SHA256"
                 formula=$(printf '%s\n' "$formula" | sed "s/{{SHA256_SCHEDULE_$target}}/${!checksum_var}/g")
+                checksum_var="KODELET_EXTENSION_MEMORY_${target}_SHA256"
+                formula=$(printf '%s\n' "$formula" | sed "s/{{SHA256_MEMORY_$target}}/${!checksum_var}/g")
                 checksum_var="KODELET_CLIPBOARD_${target}_SHA256"
                 formula=$(printf '%s\n' "$formula" | sed "s/{{SHA256_CLIPBOARD_$target}}/${!checksum_var}/g")
               fi

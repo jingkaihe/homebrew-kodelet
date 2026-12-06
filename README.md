@@ -30,6 +30,12 @@ It also includes the `kodelet-extension-schedule` extension, which lets agents r
 kodelet extension inspect schedule
 ```
 
+The bundled [memory extension](https://github.com/jingkaihe/kodelet/blob/main/extensions/memory/README.md) lets agents search and query saved conversations. Kodelet discovers it automatically on PATH; verify discovery with:
+
+```bash
+kodelet extension inspect memory
+```
+
 It also includes the `kodelet-clipboard` helper, which lets `kodelet chat` paste clipboard images, and on macOS files copied in Finder, with `Ctrl+V` when using a local runner. Normal terminal text paste does not need it. Verify the helper with:
 
 ```bash

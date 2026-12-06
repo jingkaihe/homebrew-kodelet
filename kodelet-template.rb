@@ -18,6 +18,11 @@ class Kodelet < Formula
         sha256 "{{SHA256_SCHEDULE_DARWIN_ARM64}}"
       end
 
+      resource "kodelet-extension-memory" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-extension-memory-darwin-arm64"
+        sha256 "{{SHA256_MEMORY_DARWIN_ARM64}}"
+      end
+
       resource "kodelet-clipboard" do
         url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-clipboard-darwin-arm64"
         sha256 "{{SHA256_CLIPBOARD_DARWIN_ARM64}}"
@@ -34,6 +39,11 @@ class Kodelet < Formula
       resource "kodelet-extension-schedule" do
         url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-extension-schedule-darwin-amd64"
         sha256 "{{SHA256_SCHEDULE_DARWIN_AMD64}}"
+      end
+
+      resource "kodelet-extension-memory" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-extension-memory-darwin-amd64"
+        sha256 "{{SHA256_MEMORY_DARWIN_AMD64}}"
       end
 
       resource "kodelet-clipboard" do
@@ -58,6 +68,11 @@ class Kodelet < Formula
         sha256 "{{SHA256_SCHEDULE_LINUX_ARM64}}"
       end
 
+      resource "kodelet-extension-memory" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-extension-memory-linux-arm64"
+        sha256 "{{SHA256_MEMORY_LINUX_ARM64}}"
+      end
+
       resource "kodelet-clipboard" do
         url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-clipboard-linux-arm64"
         sha256 "{{SHA256_CLIPBOARD_LINUX_ARM64}}"
@@ -76,6 +91,11 @@ class Kodelet < Formula
         sha256 "{{SHA256_SCHEDULE_LINUX_AMD64}}"
       end
 
+      resource "kodelet-extension-memory" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-extension-memory-linux-amd64"
+        sha256 "{{SHA256_MEMORY_LINUX_AMD64}}"
+      end
+
       resource "kodelet-clipboard" do
         url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-clipboard-linux-amd64"
         sha256 "{{SHA256_CLIPBOARD_LINUX_AMD64}}"
@@ -85,6 +105,7 @@ class Kodelet < Formula
 
   def install
     bin.install Dir["kodelet*"].first => "kodelet"
+    chmod 0755, bin/"kodelet"
     resource("kodelet-extension-mcp").stage do
       bin.install Dir["kodelet-extension-mcp-*"].first => "kodelet-extension-mcp"
     end
@@ -93,6 +114,10 @@ class Kodelet < Formula
       bin.install Dir["kodelet-extension-schedule-*"].first => "kodelet-extension-schedule"
     end
     chmod 0755, bin/"kodelet-extension-schedule"
+    resource("kodelet-extension-memory").stage do
+      bin.install Dir["kodelet-extension-memory-*"].first => "kodelet-extension-memory"
+    end
+    chmod 0755, bin/"kodelet-extension-memory"
     resource("kodelet-clipboard").stage do
       bin.install Dir["kodelet-clipboard-*"].first => "kodelet-clipboard"
     end
@@ -103,6 +128,7 @@ class Kodelet < Formula
     assert_match version.to_s, shell_output("#{bin}/kodelet version")
     assert_match "kodelet-extension-mcp #{version}", shell_output("#{bin}/kodelet-extension-mcp --version")
     assert_match "kodelet-extension-schedule #{version}", shell_output("#{bin}/kodelet-extension-schedule --version")
+    assert_match "kodelet-extension-memory #{version}", shell_output("#{bin}/kodelet-extension-memory --version")
     assert_match "kodelet-clipboard #{version}", shell_output("#{bin}/kodelet-clipboard --version")
   end
 end
