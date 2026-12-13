@@ -1,105 +1,104 @@
 class Kodelet < Formula
   desc "Lightweight agentic SWE Agent for software engineering and production operations"
   homepage "https://github.com/jingkaihe/kodelet"
-  version "0.8.41-beta"
-  revision 1
+  version "0.9.1"
   
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-darwin-arm64"
-      sha256 "1999526a040deb73d7a32b89e35b58c18234a60b5f9590e661e39b7dbd9f8c48"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-darwin-arm64"
+      sha256 "92d7519a55bdaf4b824aaaf7b280ad82e71c8785bc285387b5b9659fdd3ae694"
 
       resource "kodelet-extension-mcp" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-mcp-darwin-arm64"
-        sha256 "e6b9dfa851435bb641e83a062f19aabd54edfd39a96f1530180606c1d6073792"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-mcp-darwin-arm64"
+        sha256 "3d522a816eac133a6de2dcf4c6c1ab5114c92a8db53d55e41de8f71edd9cb569"
       end
 
       resource "kodelet-extension-schedule" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-schedule-darwin-arm64"
-        sha256 "3dc42c5e2691fa955d02dfc83271e0678402cc8866d2e43a48f17da69225142d"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-schedule-darwin-arm64"
+        sha256 "b3c91fa1ead3ba5ec0619cd083dd2a79c53a66882042bd7b3e2819f475f67b49"
       end
 
       resource "kodelet-extension-memory" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-memory-darwin-arm64"
-        sha256 "d2a91f473353a5b0fea70aca38792e40dc53b738d6fadc88448c00b3f18a4364"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-memory-darwin-arm64"
+        sha256 "bccae0d6802807ab9381e7380453b03741633db4f0611280c20e2cb01ca241e8"
       end
 
       resource "kodelet-clipboard" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-clipboard-darwin-arm64"
-        sha256 "355be3233661c071fe41be0b4503d8fbba8af84b31d84e619b91446da44820f8"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-clipboard-darwin-arm64"
+        sha256 "50bf11745955448fee12256da37e02345abb0c58da127fca326379bd04466a8a"
       end
     else
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-darwin-amd64"
-      sha256 "0f993b5c874abf8ba3f715b00a7c541a949087fcafadfc346fb97888a7e52d9d"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-darwin-amd64"
+      sha256 "fcea5e3b15faccfabfac730209972bb18a0ded9702b03993d038a9c5d7abbcba"
 
       resource "kodelet-extension-mcp" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-mcp-darwin-amd64"
-        sha256 "a9c30fec6631a078c7dea8dae082e9475530cb9c2575f8630ba8e15517a68535"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-mcp-darwin-amd64"
+        sha256 "ad309d3f5f6487a7794d6a8a846c149bdd9695a9e6d191b363a745d8e6ca3f93"
       end
 
       resource "kodelet-extension-schedule" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-schedule-darwin-amd64"
-        sha256 "82c74b7ffd26a0960fd3ed7472987bc6b591655fd831bcdb11e143c2d27a7f2a"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-schedule-darwin-amd64"
+        sha256 "420f7a424c7db7a3f6ddc06428b898d10fb817d6a9454d0fc26a9921358d2e07"
       end
 
       resource "kodelet-extension-memory" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-memory-darwin-amd64"
-        sha256 "83bf8a1ec74249c6bdd44267826a403ed095b1943940140b2980c1ce64df36d5"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-memory-darwin-amd64"
+        sha256 "f98a0845960db91a1b8a6975c733c6d905b57a1f6f61c52c9ffe2a251bce50f0"
       end
 
       resource "kodelet-clipboard" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-clipboard-darwin-amd64"
-        sha256 "c1d5675dab3623a4c2b764866d052298531081ba1b8e66cc4a1f0920cca8feea"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-clipboard-darwin-amd64"
+        sha256 "23e235246b7c899e4ec6aa504d396f804bf7b293b0f6080c26f650fce180f33b"
       end
     end
   end
   
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-linux-arm64"
-      sha256 "b5be043244d9ea30b4f0a27c8e1da3a5448b3abf97fa3131bf128a62a3a3deb4"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-linux-arm64"
+      sha256 "e4fffe42a3e62b63cda6f679a6e91492a3c9ac85180c90da3d34979d33831296"
 
       resource "kodelet-extension-mcp" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-mcp-linux-arm64"
-        sha256 "d3035b7082baef69b2ac44a6d79affdddf037b0b5b1b9a3de9e95e60e1b81198"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-mcp-linux-arm64"
+        sha256 "a7b7e3ce7bdf742261d90d78abcbdd1c4dd9ba7d11ed7145c22f67e194c00a54"
       end
 
       resource "kodelet-extension-schedule" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-schedule-linux-arm64"
-        sha256 "eec6a7b13365c3bb8d1fc79a28c166e117066847b7e5140d95b48b1da3fb5871"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-schedule-linux-arm64"
+        sha256 "a6e677d34d75f8129f0d569b8a1a1682bcb0f1796db34151aa000d2f6d3fd951"
       end
 
       resource "kodelet-extension-memory" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-memory-linux-arm64"
-        sha256 "16a984e9c4beff6db7ecb229247bbc99f8b8894a8131d8151e0a6453670e95da"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-memory-linux-arm64"
+        sha256 "4974345e6dc7130363f8cd8aa592b59fde8573941e14498bbb33d4049e1f78b0"
       end
 
       resource "kodelet-clipboard" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-clipboard-linux-arm64"
-        sha256 "cd0d4ceadcc2a5a53d9f404d52cd599819f9c8a9db3058662202d36f5b04be95"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-clipboard-linux-arm64"
+        sha256 "bb337337bfb8951b1ab646d8e82c7c2d73b8af2aabec2924a72076fb463878a6"
       end
     else
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-linux-amd64"
-      sha256 "2881c497eb2ac8f6663c407793edb58a3ffaf7bfb9f977cb51df95d171beb41f"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-linux-amd64"
+      sha256 "efd39a4e48486e9277a8ed8931c9e52efa99e36eb98fe0387037596158ff9c28"
 
       resource "kodelet-extension-mcp" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-mcp-linux-amd64"
-        sha256 "2289b18448aa9bb1ce51f0a12449b62529ded3f388c4bc33f95e6b74f6fb802a"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-mcp-linux-amd64"
+        sha256 "6e4cf37ffcb5e9075639de180e92324fc7d33f3d5e420df5e06abd9f01c4314e"
       end
 
       resource "kodelet-extension-schedule" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-schedule-linux-amd64"
-        sha256 "9a651b857259e276f12d76823f003e66711569ef25b1ec6bc16b8de19c360bc2"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-schedule-linux-amd64"
+        sha256 "44238daed8eb5d0138e46cd1ec30e5bbc625810ef73b2f8416927adfe55455c5"
       end
 
       resource "kodelet-extension-memory" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-extension-memory-linux-amd64"
-        sha256 "5d69e309104f473ffd3d5add60cef2d3b7b05d91542ec633fabd095d02c52aef"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-extension-memory-linux-amd64"
+        sha256 "d060a04b99716aa915caf96d9e8dad5079b4a39cd5f102568f725780375836c7"
       end
 
       resource "kodelet-clipboard" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v0.8.41-beta/kodelet-clipboard-linux-amd64"
-        sha256 "e173b2258479756a9ee7c966da7be9b97b4229d8d5cc896fafd2bc2bae07fb51"
+        url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.1/kodelet-clipboard-linux-amd64"
+        sha256 "8abc6771a96f4ef36665728e7a5e2f77d8f7eceafb2eab8707a5f6f44a03676b"
       end
     end
   end
