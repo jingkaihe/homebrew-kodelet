@@ -1,7 +1,7 @@
 class KodeletAudio < Formula
   desc "Native audio helper for Kodelet dictation and voice conversations"
   homepage "https://github.com/jingkaihe/kodelet"
-  version "0.9.4"
+  version "0.9.5"
   license "MIT"
 
   depends_on "glib"
@@ -14,7 +14,7 @@ class KodeletAudio < Formula
     depends_on macos: :sequoia
 
     on_arm do
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.4/kodelet-audio-darwin-arm64"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.5/kodelet-audio-darwin-arm64"
       sha256 "3c7c8da9233223748ff784a24d405c94e85b4e137ef03688cffbbf67cae3165c"
     end
   end
@@ -24,10 +24,10 @@ class KodeletAudio < Formula
     depends_on "alsa-lib"
 
     if Hardware::CPU.arm?
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.4/kodelet-audio-linux-arm64"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.5/kodelet-audio-linux-arm64"
       sha256 "164003df146d882d5924c3fc0f0e801fa65e999d3c9a0d20aa6e23a51cd19e3b"
     else
-      url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.4/kodelet-audio-linux-amd64"
+      url "https://github.com/jingkaihe/kodelet/releases/download/v0.9.5/kodelet-audio-linux-amd64"
       sha256 "fb490fb176e6b1f2b339341e6bfd3513626c12200cf149c82c90857dc6a626fa"
     end
   end
