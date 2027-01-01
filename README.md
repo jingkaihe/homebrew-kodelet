@@ -36,10 +36,11 @@ The bundled [memory extension](https://github.com/jingkaihe/kodelet/blob/main/ex
 kodelet extension inspect memory
 ```
 
-It also includes `kodelet-command-web-plugin`, which provides `kodelet web-plugin check` and `kodelet web-plugin source` for building [Web UI plugins](https://github.com/jingkaihe/kodelet/blob/main/docs/web-plugins/README.md). `check` needs Chrome. Verify it with:
+It also includes `kodelet-command-ui`, which provides the `source` and `check` commands of `kodelet web-plugin` for building [Web UI plugins](https://github.com/jingkaihe/kodelet/blob/main/docs/web-plugins/README.md) and of `kodelet panel` for building [project panels](https://github.com/jingkaihe/kodelet/blob/main/docs/MANUAL.md#panels). `check` needs Chrome or Chromium. Verify it with:
 
 ```bash
 kodelet web-plugin source --help
+kodelet panel source --help
 ```
 
 It also includes the `kodelet-clipboard` helper, which lets `kodelet chat` paste clipboard images, and on macOS files copied in Finder, with `Ctrl+V` when using a local runner. Normal terminal text paste does not need it. Verify the helper with:

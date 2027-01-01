@@ -23,9 +23,9 @@ class Kodelet < Formula
         sha256 "{{SHA256_MEMORY_DARWIN_ARM64}}"
       end
 
-      resource "kodelet-command-web-plugin" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-command-web-plugin-darwin-arm64"
-        sha256 "{{SHA256_WEB_PLUGIN_DARWIN_ARM64}}"
+      resource "kodelet-command-ui" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-command-ui-darwin-arm64"
+        sha256 "{{SHA256_UI_DARWIN_ARM64}}"
       end
 
       resource "kodelet-clipboard" do
@@ -51,9 +51,9 @@ class Kodelet < Formula
         sha256 "{{SHA256_MEMORY_DARWIN_AMD64}}"
       end
 
-      resource "kodelet-command-web-plugin" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-command-web-plugin-darwin-amd64"
-        sha256 "{{SHA256_WEB_PLUGIN_DARWIN_AMD64}}"
+      resource "kodelet-command-ui" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-command-ui-darwin-amd64"
+        sha256 "{{SHA256_UI_DARWIN_AMD64}}"
       end
 
       resource "kodelet-clipboard" do
@@ -83,9 +83,9 @@ class Kodelet < Formula
         sha256 "{{SHA256_MEMORY_LINUX_ARM64}}"
       end
 
-      resource "kodelet-command-web-plugin" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-command-web-plugin-linux-arm64"
-        sha256 "{{SHA256_WEB_PLUGIN_LINUX_ARM64}}"
+      resource "kodelet-command-ui" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-command-ui-linux-arm64"
+        sha256 "{{SHA256_UI_LINUX_ARM64}}"
       end
 
       resource "kodelet-clipboard" do
@@ -111,9 +111,9 @@ class Kodelet < Formula
         sha256 "{{SHA256_MEMORY_LINUX_AMD64}}"
       end
 
-      resource "kodelet-command-web-plugin" do
-        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-command-web-plugin-linux-amd64"
-        sha256 "{{SHA256_WEB_PLUGIN_LINUX_AMD64}}"
+      resource "kodelet-command-ui" do
+        url "https://github.com/jingkaihe/kodelet/releases/download/v{{VERSION}}/kodelet-command-ui-linux-amd64"
+        sha256 "{{SHA256_UI_LINUX_AMD64}}"
       end
 
       resource "kodelet-clipboard" do
@@ -138,10 +138,10 @@ class Kodelet < Formula
       bin.install Dir["kodelet-extension-memory-*"].first => "kodelet-extension-memory"
     end
     chmod 0755, bin/"kodelet-extension-memory"
-    resource("kodelet-command-web-plugin").stage do
-      bin.install Dir["kodelet-command-web-plugin-*"].first => "kodelet-command-web-plugin"
+    resource("kodelet-command-ui").stage do
+      bin.install Dir["kodelet-command-ui-*"].first => "kodelet-command-ui"
     end
-    chmod 0755, bin/"kodelet-command-web-plugin"
+    chmod 0755, bin/"kodelet-command-ui"
     resource("kodelet-clipboard").stage do
       bin.install Dir["kodelet-clipboard-*"].first => "kodelet-clipboard"
     end
@@ -153,8 +153,9 @@ class Kodelet < Formula
     assert_match "kodelet-extension-mcp #{version}", shell_output("#{bin}/kodelet-extension-mcp --version")
     assert_match "kodelet-extension-schedule #{version}", shell_output("#{bin}/kodelet-extension-schedule --version")
     assert_match "kodelet-extension-memory #{version}", shell_output("#{bin}/kodelet-extension-memory --version")
-    assert_match "kodelet-command-web-plugin version #{version}", shell_output("#{bin}/kodelet-command-web-plugin --version")
+    assert_match "kodelet-command-ui version #{version}", shell_output("#{bin}/kodelet-command-ui --version")
     assert_match "kodelet web-plugin source", shell_output("#{bin}/kodelet web-plugin source --help")
+    assert_match "kodelet panel source", shell_output("#{bin}/kodelet panel source --help")
     assert_match "kodelet-clipboard #{version}", shell_output("#{bin}/kodelet-clipboard --version")
   end
 end
